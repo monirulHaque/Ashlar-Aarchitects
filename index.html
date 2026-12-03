@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashlar Architects</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: quiet, assured studio site for Ashlar, few hues and lots of air
+   IDEA ashlar masonry: squared stones in true courses; the model sits on a limestone plinth, coursing bands divide the page
+   PICTURE a live 3D model you can turn, switching between five projects; Olive Court Villa leads the selected work as a second live view; flat elevations of the same models below
+   COLOUR limestone ground, slate ink, chalk white, one terracotta accent for the odd stone and scale figures; night = lit windows
+   TYPE Archivo wide 800 for display + Archivo regular for text
+   LAYOUT name across the top, full-width model stage beneath, project bar under it; phone stacks name, model, bar */
+:root{color-scheme:light dark;--bg:light-dark(#ebe5d9,#15181b);--ink:light-dark(#24272b,#ece7dc);--mute:light-dark(#5e5a52,#a7a49c);--line:light-dark(#d3cab9,#2c3035);--panel:light-dark(#f7f3ec,#1b1f23);--red:light-dark(#b5532f,#d9774f);--conc:light-dark(#fbf9f4,#c9c5bc);--timb:#c4a27a;--glass:light-dark(#7d8f99,#f2b25c);--water:#8fb0bb;--board:light-dark(#d9cfbc,#3a3631);--stucco:light-dark(#efe4d0,#b9ac95);--tile:light-dark(#b5653f,#9c5233);--stoneF:light-dark(#dccfb4,#9a907f);--stone:light-dark(#d6ccb8,#2b2f33);--stone2:light-dark(#cbbfa8,#33373b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-stretch:118%;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px;font-stretch:110%}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:12px}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:block;margin-inline-end:auto;color:var(--ink)}
+.lockup{display:block;height:42px;width:auto}
+footer .lockup{height:32px;color:var(--ink)}
+.courses{height:64px;background:var(--bg)}
+.courses svg{display:block;width:100%;height:100%}
+.nav ul{display:flex;gap:4px 18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{text-decoration:none;padding:10px 2px;display:inline-block}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{font:inherit;font-weight:600;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);padding:10px 18px;min-height:44px;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:2.5px solid var(--red);outline-offset:3px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:28px}
+.top h1{font-size:clamp(44px,7.4vw,104px);font-stretch:125%}
+.top p{color:var(--mute);font-size:17px;margin:0}
+.stage{position:relative;height:clamp(380px,70svh,760px);background:var(--bg);border-block:1px solid var(--line);touch-action:pan-y;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;left:max(5vw,16px);top:20px;pointer-events:none;color:#1d2226;text-shadow:0 1px 12px rgba(255,255,255,.35)}
+.stage[data-night] .cap,.stage[data-night] .hint{color:#f4efe6;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.stage[data-night] .cap span{color:#d9d3c8}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);margin:0}
+.light{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600}
+.light output{font-variant-numeric:tabular-nums;min-width:3.2em;white-space:nowrap}
+.light input{appearance:none;-webkit-appearance:none;width:clamp(140px,18vw,220px);height:44px;background:transparent;cursor:pointer}
+.light input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f2c27b,#9cc3e6 35%,#9cc3e6 65%,#e28a4a 85%,#1b2433)}
+.light input::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#f2c27b,#9cc3e6 35%,#9cc3e6 65%,#e28a4a 85%,#1b2433)}
+.light input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.light input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.cap b{display:block;font-size:clamp(22px,2.6vw,30px);font-stretch:118%;letter-spacing:-.02em}
+.cap span{color:#3c4247;font-size:15px}
+.hint{position:absolute;right:max(5vw,16px);bottom:16px;font-size:13px;color:#1d2226;pointer-events:none}
+.nogl{display:grid;place-items:center;text-align:center;color:var(--mute);padding:24px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;min-height:44px;border-radius:2px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip:hover{border-color:var(--ink)}
+.meta{display:flex;gap:6px 28px;flex-wrap:wrap;margin:0;font-size:15px}
+.meta div{display:flex;flex-direction:column}
+.meta dt{color:var(--mute);font-size:13px}
+.meta dd{margin:0;font-weight:600;white-space:nowrap}
+.turn{display:flex;gap:6px}
+.turn button{width:44px;height:44px;font-size:20px;padding:0;justify-content:center}
+.note{font-size:13px;color:var(--mute);margin:0}
+.dark{background:var(--ink);color:var(--bg)}
+.dark .mute{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column}
+.card>svg{display:block;width:100%;height:auto;aspect-ratio:16/10;background:var(--board);border-bottom:1px solid var(--line)}
+.card.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+.pic{position:relative;min-height:clamp(300px,52svh,500px);background:var(--board);overflow:hidden;touch-action:pan-y;cursor:grab}
+.pic:active{cursor:grabbing}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity .4s}
+.pic.live canvas{opacity:1}
+.pic.live svg{visibility:hidden}
+.pic:not(.live) .views{display:none}
+.views{position:absolute;left:16px;bottom:16px;right:16px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.views .chip{pointer-events:auto;font-size:14px;padding-inline:12px}
+.stage .views{left:max(5vw,16px);right:auto;bottom:16px}
+.views[hidden]{display:none}
+.card.feature .in{padding:clamp(18px,2.4vw,32px);justify-content:center;gap:12px}
+.card.feature h3{font-size:clamp(24px,2.6vw,34px);font-stretch:118%}
+.card.feature p{flex:none;font-size:16px}
+.card.feature .meta{border-top:1px solid var(--line);padding-top:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.card .in{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card p{font-size:15px;color:var(--mute);margin:0;flex:1}
+.card small{font-size:13px;color:var(--mute)}
+.card .btn{align-self:flex-start;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border-top:1px solid currentColor}
+.facts div{padding:18px 0;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.facts dt{font-size:14px}
+.facts dd{margin:0;font-size:clamp(30px,4vw,44px);font-weight:800;font-stretch:118%;line-height:1.1}
+.svc{columns:2;gap:32px;padding:0;margin:20px 0 0;list-style:none}
+.svc li{break-inside:avoid;padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.plan{display:flex;height:56px;margin:8px 0 6px;border:1px solid var(--ink)}
+.plan div{display:flex;align-items:center;padding-inline:8px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;border-right:1px solid var(--ink)}
+.plan div:last-child{border-right:0}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;margin-top:32px}
+.steps h3{display:flex;align-items:center;gap:10px}
+.steps h3 i{width:14px;height:14px;flex:none}
+.steps small{display:block;color:var(--mute);font-size:14px;margin:4px 0 8px}
+.steps p{font-size:15px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:var(--panel);border:1px solid var(--line);padding:clamp(18px,3vw,32px)}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:2px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+.full{grid-column:1/-1}
+#status{margin:0;font-size:15px;min-height:1.5em}
+address{font-style:normal;font-size:17px}
+address p{margin-bottom:18px}
+footer{border-top:1px solid var(--line);padding-block:24px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;justify-content:space-between;font-size:14px;color:var(--mute)}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.card.feature{grid-template-columns:minmax(0,1fr)}.pic{min-height:clamp(270px,46svh,400px)}}
+@media(max-width:760px){.top,.two{grid-template-columns:minmax(0,1fr)}.svc{columns:1}}
+@media(max-width:600px){.grid4,.steps,form{grid-template-columns:minmax(0,1fr)}.nav ul{display:none}.nav .wrap{gap:12px;flex-wrap:nowrap}.lockup{height:33px}.nav .btn{padding-inline:14px;white-space:nowrap}.stage{height:clamp(340px,62svh,520px)}.hint{display:none}.plan div{font-size:0;padding:0}.facts dd{font-size:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav band"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Ashlar Architects, home"><svg class="lockup" viewBox="0 0 287.08 56" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M15.53 14.6 26.8 14.6 26.8 17.6 23.35 26.8 10.95 26.8ZM40.48 14.6 29.2 14.6 29.2 17.6 32.65 26.8 45.05 26.8ZM10.05 29.2 22 29.2 22 41.4 5.48 41.4ZM24.4 29.2 45.95 29.2 50.52 41.4 24.4 41.4ZM4.58 43.8 16.98 43.8 12.4 56 0 56ZM51.42 43.8 39.02 43.8 43.6 56 56 56Z"/><path fill="var(--red)" d="M21 0 35 0 39.58 12.2 16.43 12.2Z"/><g transform="translate(73 0) scale(1.6)"><path transform="translate(0)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(25.4)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.7 5.6C15.4 3.1 12.9 1.9 9.5 1.9 5.4 1.9 2.9 3.3 2.9 5.8 2.9 8.6 5.8 9.2 9.6 9.9 13.6 10.6 16.2 11.5 16.2 14.2 16.2 16.8 13.6 18.1 9.6 18.1 5.6 18.1 2.8 16.6 1.5 14.1"/><path transform="translate(49)" fill-rule="evenodd" d="M0 0h4.2v8h10.6V0H19v20h-4.2v-8.2H4.2V20H0Z"/><path transform="translate(73)" fill-rule="evenodd" d="M0 0h4.2v16.3H15V20H0Z"/><path transform="translate(89.8)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(115.2)" fill-rule="evenodd" d="M0 0h11.6a6.4 6.4 0 0 1 2.3 12.3L18.6 20h-4.9l-4.2-7.2H4.2V20H0ZM4.2 3.7v5.5h7a2.75 2.75 0 0 0 0-5.5Z"/></g><g transform="translate(73 44.8) scale(0.56)"><path transform="translate(0)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(44.28)" fill-rule="evenodd" d="M0 0h11.6a6.4 6.4 0 0 1 2.3 12.3L18.6 20h-4.9l-4.2-7.2H4.2V20H0ZM4.2 3.7v5.5h7a2.75 2.75 0 0 0 0-5.5Z"/><path transform="translate(86.75)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.6 5.1A8.1 8.1 0 1 0 16.6 14.9"/><path transform="translate(129.03)" fill-rule="evenodd" d="M0 0h4.2v8h10.6V0H19v20h-4.2v-8.2H4.2V20H0Z"/><path transform="translate(171.9)" fill-rule="evenodd" d="M0 0h4.2v20H0Z"/><path transform="translate(199.98)" fill-rule="evenodd" d="M0 0h17.4v3.7h-6.6V20H6.6V3.7H0Z"/><path transform="translate(241.26)" fill-rule="evenodd" d="M0 0h15v3.6H4.2v4.5h9.6v3.6H4.2v4.7H15V20H0Z"/><path transform="translate(280.13)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.6 5.1A8.1 8.1 0 1 0 16.6 14.9"/><path transform="translate(322.41)" fill-rule="evenodd" d="M0 0h17.4v3.7h-6.6V20H6.6V3.7H0Z"/><path transform="translate(363.69)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.7 5.6C15.4 3.1 12.9 1.9 9.5 1.9 5.4 1.9 2.9 3.3 2.9 5.8 2.9 8.6 5.8 9.2 9.6 9.9 13.6 10.6 16.2 11.5 16.2 14.2 16.2 16.8 13.6 18.1 9.6 18.1 5.6 18.1 2.8 16.6 1.5 14.1"/></g></svg></a>
+  <ul><li><a href="#work">Work</a></li><li><a href="#studio">Studio</a></li><li><a href="#process">Process</a></li></ul>
+  <a class="btn" href="#contact">Start a project</a>
+</div></header>
+
+<main id="top">
+<section>
+  <div class="band" style="padding-bottom:0"><div class="wrap top">
+    <h1>Ashlar Architects</h1>
+    <p>A 24-person practice in Bristol designing houses, libraries and housing in stone, timber and concrete, made to be lived in and looked after for a century.</p>
+  </div></div>
+  <div class="stage" id="stage" aria-label="3D view of the selected project. Drag sideways to walk around it.">
+    <p class="load">Loading the 3D scene</p>
+    <div class="cap" aria-live="polite"><b id="capName">Kestrel House</b><span id="capSub">Private house, Devon coast</span></div>
+    <div class="hint">Drag to walk around the building</div>
+    <div class="views" id="stageViews" role="group" aria-label="Villa view" hidden></div>
+  </div>
+  <div class="band" style="padding-block:0"><div class="wrap bar">
+    <div class="chips" id="chips" role="group" aria-label="Choose a project"></div>
+    <div class="light"><label for="sun">Light</label><input type="range" id="sun" min="6" max="22" step="0.25" value="15" aria-describedby="sunT"><output id="sunT" for="sun">15:00</output></div>
+    <dl class="meta" id="meta"></dl>
+    <div class="turn"><button class="btn ghost" id="rl" aria-label="Walk left around the building">&#8634;</button><button class="btn ghost" id="rr" aria-label="Walk right around the building">&#8635;</button></div>
+  </div></div>
+  <div class="band" style="padding-block:0 20px"><p class="wrap note">Sample site: Ashlar, its projects, people and figures are placeholders.</p></div>
+</section>
+
+<div class="courses" data-seed="7" aria-hidden="true"></div>
+<section id="work" class="band"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><p class="note" style="margin:0">Elevations drawn from the same 3D models</p></div>
+  <div class="grid4" id="cards"></div>
+</div></section>
+
+<section id="studio" class="band dark"><div class="wrap two">
+  <div>
+    <h2 style="margin-bottom:24px">Cut square, laid true</h2>
+    <p>We start every project on the site, with a tape, a camera and a day of watching the light move. Then we build a plinth of the ground in basswood and test the building on it at 1:200, again and again, with the client at the table.</p>
+    <p>Ashlar is stone cut to exact, squared faces and laid in even courses. We work the same way: every joint considered, nothing hidden behind cladding that does not need to be there. Each finished building gets a small carved stone by its entrance with our mark and the year.</p>
+    <p class="mute">Our work sits between careful houses and modest public buildings. We prefer exposed structure, honest materials and plans that age well, and we stay on through construction so the drawings and the building agree.</p>
+    <ul class="svc">
+      <li>Feasibility and site appraisal</li><li>Planning and listed-building consent</li><li>Concept and detailed design</li><li>Retrofit and low-energy upgrades</li><li>Technical drawings and tender</li><li>Contract administration on site</li>
+    </ul>
+  </div>
+  <dl class="facts">
+    <div><dt>Founded</dt><dd>2011</dd></div>
+    <div><dt>People</dt><dd>24</dd></div>
+    <div><dt>Buildings completed</dt><dd>38</dd></div>
+    <div><dt>Studios</dt><dd>Bristol, Lisbon</dd></div>
+  </dl>
+</div></section>
+
+<div class="courses" data-seed="21" aria-hidden="true"></div>
+<section id="process" class="band"><div class="wrap">
+  <h2>How a house comes together</h2>
+  <p style="color:var(--mute);margin-top:12px">Typical timeline for a one-off house, about 18 months from first visit to keys.</p>
+  <div class="plan" id="plan" role="img" aria-label="Timeline bar of the five stages"></div>
+  <div class="scale" id="scale"></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="contact" class="band" style="border-top:1px solid var(--line)"><div class="wrap two">
+  <form id="form" novalidate>
+    <h2 class="full" style="font-size:32px">Tell us about your site</h2>
+    <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label>Project type<select id="f-type" name="type"><option>New house</option><option>Extension or retrofit</option><option>Housing</option><option>Public or cultural</option><option>Something else</option></select></label>
+    <label>Budget<select id="f-budget" name="budget"><option>Under £500k</option><option>£500k to £1.5m</option><option>£1.5m to £5m</option><option>Over £5m</option></select></label>
+    <label class="full">About the project<textarea id="f-msg" name="msg" rows="4" placeholder="Where is it, and what do you hope it will be like?"></textarea></label>
+    <div class="full" style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center"><button class="btn" type="submit">Send enquiry</button><p id="status" role="status"></p></div>
+  </form>
+  <address>
+    <h2 style="margin-bottom:24px">Visit the studio</h2>
+    <p><b>Bristol</b><br>14 Wapping Wharf, Bristol BS1 4RW<br>+44 117 555 0142</p>
+    <p><b>Lisbon</b><br>Rua da Boavista 61, 1200-066 Lisboa<br>+351 21 555 0187</p>
+    <p>hello@ashlar.example</p>
+    <p class="note">Open Monday to Friday, 9 to 6. Model room visits by appointment.</p>
+  </address>
+</div></section>
+</main>
+<div class="courses" data-seed="42" aria-hidden="true"></div>
+<footer class="band"><div class="wrap"><svg class="lockup" viewBox="0 0 287.08 56" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M15.53 14.6 26.8 14.6 26.8 17.6 23.35 26.8 10.95 26.8ZM40.48 14.6 29.2 14.6 29.2 17.6 32.65 26.8 45.05 26.8ZM10.05 29.2 22 29.2 22 41.4 5.48 41.4ZM24.4 29.2 45.95 29.2 50.52 41.4 24.4 41.4ZM4.58 43.8 16.98 43.8 12.4 56 0 56ZM51.42 43.8 39.02 43.8 43.6 56 56 56Z"/><path fill="var(--red)" d="M21 0 35 0 39.58 12.2 16.43 12.2Z"/><g transform="translate(73 0) scale(1.6)"><path transform="translate(0)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(25.4)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.7 5.6C15.4 3.1 12.9 1.9 9.5 1.9 5.4 1.9 2.9 3.3 2.9 5.8 2.9 8.6 5.8 9.2 9.6 9.9 13.6 10.6 16.2 11.5 16.2 14.2 16.2 16.8 13.6 18.1 9.6 18.1 5.6 18.1 2.8 16.6 1.5 14.1"/><path transform="translate(49)" fill-rule="evenodd" d="M0 0h4.2v8h10.6V0H19v20h-4.2v-8.2H4.2V20H0Z"/><path transform="translate(73)" fill-rule="evenodd" d="M0 0h4.2v16.3H15V20H0Z"/><path transform="translate(89.8)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(115.2)" fill-rule="evenodd" d="M0 0h11.6a6.4 6.4 0 0 1 2.3 12.3L18.6 20h-4.9l-4.2-7.2H4.2V20H0ZM4.2 3.7v5.5h7a2.75 2.75 0 0 0 0-5.5Z"/></g><g transform="translate(73 44.8) scale(0.56)"><path transform="translate(0)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(44.28)" fill-rule="evenodd" d="M0 0h11.6a6.4 6.4 0 0 1 2.3 12.3L18.6 20h-4.9l-4.2-7.2H4.2V20H0ZM4.2 3.7v5.5h7a2.75 2.75 0 0 0 0-5.5Z"/><path transform="translate(86.75)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.6 5.1A8.1 8.1 0 1 0 16.6 14.9"/><path transform="translate(129.03)" fill-rule="evenodd" d="M0 0h4.2v8h10.6V0H19v20h-4.2v-8.2H4.2V20H0Z"/><path transform="translate(171.9)" fill-rule="evenodd" d="M0 0h4.2v20H0Z"/><path transform="translate(199.98)" fill-rule="evenodd" d="M0 0h17.4v3.7h-6.6V20H6.6V3.7H0Z"/><path transform="translate(241.26)" fill-rule="evenodd" d="M0 0h15v3.6H4.2v4.5h9.6v3.6H4.2v4.7H15V20H0Z"/><path transform="translate(280.13)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.6 5.1A8.1 8.1 0 1 0 16.6 14.9"/><path transform="translate(322.41)" fill-rule="evenodd" d="M0 0h17.4v3.7h-6.6V20H6.6V3.7H0Z"/><path transform="translate(363.69)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.7 5.6C15.4 3.1 12.9 1.9 9.5 1.9 5.4 1.9 2.9 3.3 2.9 5.8 2.9 8.6 5.8 9.2 9.6 9.9 13.6 10.6 16.2 11.5 16.2 14.2 16.2 16.8 13.6 18.1 9.6 18.1 5.6 18.1 2.8 16.6 1.5 14.1"/></g></svg><span>© 2026 Ashlar Architects Ltd</span><span>RIBA Chartered Practice · Sample site</span></div></footer>
+
+<script src="js/three.min.js"></script>
+<script src="js/Sky.js"></script>
+<script src="js/olive-court.js"></script>
+<script>
+{
+// box: [x(centre), y(bottom), z(centre), w, h, d, material]
+const P=[
+ {n:'Kestrel House',s:'Private house, Devon coast',y:'2024',a:'310 m²',st:'Completed',d:'A concrete base dug into the slope and a timber upper floor that reaches out five metres toward the sea.',
+  b:[[-2,0,0,10,3,7,'s'],[-2,.3,3.55,9,2.4,.15,'g'],[1.5,3,.5,13,3,5.5,'t'],[1.5,3.6,3.3,11,1.6,.15,'g'],[-1,0,6,8,.25,3,'w'],[-3.8,6,-1,1,1.6,1,'c']],
+  tr:[[-10,4],[-9,-6],[10,-6],[11,1]],pp:[[4,6],[-6,5]]},
+ {n:'Tidewater Library',s:'Public library, Bristol harbour',y:'2022',a:'2,400 m²',st:'Completed',d:'One long reading room under north-lit roof bays, with a timber stair tower marking the entrance from the quay.',
+  b:[[0,0,0,20,4,8,'s'],[0,.4,4.05,18,3,.15,'g'],...[0,1,2,3,4].flatMap(i=>[[-8+4*i,4,0,3,1.4,8,'c'],[-6+4*i,4,-.2,1,1,7.6,'g']]).slice(0,9),[7,0,-5.5,4,11,4,'t'],[7,8,-3.45,3,2,.15,'g'],[-12,0,5,4,.25,3,'w']],
+  tr:[[-11,-6],[-7,-7],[11,4],[12,-2]],pp:[[-3,6],[2,6.5],[9,6]]},
+ {n:'Quarry Lane Housing',s:'Twelve homes, Somerset',y:'2025',a:'1,650 m²',st:'On site',d:'Four pairs of homes stepping up an old quarry slope, each with a garden below and a timber roof terrace above.',
+  b:[0,1,2,3].flatMap(i=>{const x=-7.5+5*i,y=i*1.1;return [...(y?[[x,0,0,5,y,10,'p']]:[]),[x,y,0,4.6,3,7,'s'],[x,y+.4,3.55,3.8,2.2,.15,'g'],[x,y+3,-.8,4.6,3,5.4,'t'],[x,y+3.5,1.95,3.8,2,.15,'g']]}),
+  tr:[[-11,5],[11,-4],[12,3],[-11,-5]],pp:[[-7,5],[3,5.5]]},
+ {n:'Orchard Pavilion',s:'Visitor pavilion, Herefordshire',y:'2026',a:'180 m²',st:'In design',d:'A thin roof on slender columns over a glass room, set in a working cider orchard so the trees stay the main event.',
+  b:[[0,0,0,16,.25,9,'t'],[0,.25,0,10,3.35,6,'g'],[0,3.6,0,18,.5,11,'c'],...[-8,-4,0,4,8].flatMap(x=>[[x,.25,-5,.3,3.35,.3,'c'],[x,.25,5,.3,3.35,.3,'c']])],
+  tr:[[-12,-7],[-8,-8],[-4,-8.5],[0,-8.5],[4,-8.5],[8,-8],[12,-7],[-12,7],[12,7],[-12,0],[12,0]],pp:[[2,6.5],[-5,6]]},
+ // the villa's geometry is in js/olive-court.js; it leads the selected work and opens as a full furnished model
+ {n:'Olive Court Villa',s:'Two-bedroom Mediterranean villa',y:'2026',a:'139 m²',st:'Concept design',d:'A low terracotta-roofed house gathered around an entry tower, with a walled gravel court to one side. The model is furnished to real size: lift off the roof to see the tower retreat, then the rooms below it.',
+  villa:true,href:'index_1.html',b:[],tr:[],pp:[[-3.6,8.4],[2.6,7.6]]}
+];
+const OC=window.OliveCourt,VI=P.findIndex(p=>p.villa);
+const root=document.documentElement,$=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const fills={s:'var(--stoneF)',c:'var(--conc)',t:'var(--timb)',g:'var(--glass)',w:'var(--water)',p:'var(--board)'};
+let cur=0;
+
+// elevations for the cards
+const elev=p=>{
+  const bs=p.b,minX=Math.min(...bs.map(b=>b[0]-b[3]/2))-2,maxX=Math.max(...bs.map(b=>b[0]+b[3]/2))+2,top=Math.max(...bs.map(b=>b[1]+b[4]))+2;
+  const W=maxX-minX,H=Math.max(top+1,W*10/16),Y=v=>H-1-v;
+  const rects=[...bs].sort((a,b)=>a[2]+a[5]/2-(b[2]+b[5]/2)).map(b=>`<rect x="${b[0]-b[3]/2-minX}" y="${Y(b[1]+b[4])}" width="${b[3]}" height="${Math.max(b[4],.05)}" fill="${fills[b[6]]}" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('');
+  const ppl=p.pp.map(q=>`<g fill="var(--red)"><rect x="${q[0]-minX-.18}" y="${Y(1.1)}" width=".36" height=".8"/><circle cx="${q[0]-minX}" cy="${Y(1.25)}" r=".2"/></g>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>${rects}${ppl}</svg>`;
+};
+const metaHTML=p=>[['Year',p.y],['Area',p.a],['Status',p.st]].map(m=>`<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('');
+const viewsHTML=()=>(OC?OC.views:[]).map((v,i)=>`<button class="chip" data-v="${i}" aria-pressed="${i===0}">${v[1]}</button>`).join('');
+const feature=(p,i)=>`<article class="card feature"><div class="pic" id="villaPic" aria-label="3D model of ${p.n}. Drag sideways to turn it.">${OC?OC.elevation():''}<canvas id="villaCv"></canvas><div class="views" id="cardViews" role="group" aria-label="Villa view">${viewsHTML()}</div></div><div class="in"><h3>${p.n}</h3><small>${p.s} · ${p.y}</small><p>${p.d}</p><dl class="meta">${metaHTML(p)}</dl><div class="acts"><button class="btn" data-i="${i}">View full size</button><a class="btn ghost" href="${p.href}">Plans and drawings</a></div></div></article>`;
+const card=(p,i)=>p.villa?'':`<article class="card">${elev(p)}<div class="in"><h3>${p.n}</h3><small>${p.s} · ${p.y}</small><p>${p.d}</p><button class="btn ghost" data-i="${i}">Show model</button></div></article>`;
+$('cards').innerHTML=feature(P[VI],VI)+P.map(card).join('');$('stageViews').innerHTML=viewsHTML();
+$('chips').innerHTML=P.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${p.n}</button>`).join('');
+
+// process
+const S=[['Brief and site',6,'#8fb0bb','Site visits, measured survey, a written brief and a first plinth model of the ground.'],['Concept',8,'#c89b67','Three directions as sketch models, narrowed with you to one, then a cost check.'],['Planning',14,'#d9cfbc','Developed drawings and a 1:100 model for the planning application and neighbours.'],['Technical and tender',12,'#9aa68a','Construction drawings and specification, then tender to three builders we trust.'],['On site',38,'#b5532f','Fortnightly site visits, details resolved as they arise, through to handover.']];
+const tot=S.reduce((a,s)=>a+s[1],0);
+$('plan').innerHTML=S.map(s=>`<div style="width:${s[1]/tot*100}%;background:${s[2]};color:${s[2]==='#b5532f'?'#fff':'#1c1b18'}">${s[0]}</div>`).join('');
+$('scale').innerHTML=`<span>First visit</span><span>about ${Math.round(tot/4.33)} months, ${tot} weeks</span><span>Handover</span>`;
+$('steps').innerHTML=S.map(s=>`<div><h3><i style="background:${s[2]}"></i>${s[0]}</h3><small>About ${s[1]} weeks</small><p>${s[3]}</p></div>`).join('');
+
+// stone coursing bands
+const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
+document.querySelectorAll('.courses').forEach(el=>{const r=rnd(+el.dataset.seed||3),W=1240,rows=3,h=64/rows;let out='';
+  for(let j=0;j<rows;j++){let x=-r()*60;while(x<W){const w=50+r()*90,odd=r()<.04;out+=`<rect x="${x.toFixed(1)}" y="${(j*h+1.5).toFixed(1)}" width="${(w-3).toFixed(1)}" height="${(h-3).toFixed(1)}" fill="var(${odd?'--red':r()<.5?'--stone':'--stone2'})"/>`;x+=w}}
+  el.innerHTML=`<svg viewBox="0 0 ${W} 64" preserveAspectRatio="xMidYMid slice">${out}</svg>`;});
+
+// form
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('f-name').value.trim(),m=$('f-email').value.trim();
+  $('status').textContent=!n||!/.+@.+\..+/.test(m)?'Please add your name and a valid email.':`Thanks, ${n}. This is a sample site, so nothing was sent; on the live site this would reach the studio.`;});
+
+// 3D: realistic site scene
+const stage=$('stage');let gl=null;
+try{
+  if(!window.THREE)throw 0;
+  const T=THREE,R=(s=>()=>(s=s*16807%2147483647)/2147483647);
+  const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+  renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  stage.prepend(renderer.domElement);
+  const aniso=renderer.capabilities.getMaxAnisotropy();
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.5,6000);
+
+  // procedural textures: colour + bump from one drawing pass
+  const pair=(px,draw,srgb=true)=>{const a=document.createElement('canvas'),b=document.createElement('canvas');a.width=a.height=b.width=b.height=px;
+    draw(a.getContext('2d'),b.getContext('2d'),px);
+    const mk=(c,enc)=>{const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=aniso;if(enc)t.encoding=T.sRGBEncoding;return t};
+    return [mk(a,srgb),mk(b,false)]};
+  const speck=(c,px,n,r,cols,rnd)=>{for(let i=0;i<n;i++){c.fillStyle=cols[(rnd()*cols.length)|0];c.globalAlpha=.05+rnd()*.12;c.fillRect(rnd()*px,rnd()*px,r*(.5+rnd()),r*(.5+rnd()))}c.globalAlpha=1};
+  const shade=(h,l,rnd,v)=>`hsl(${h},${18+rnd()*8}%,${l+(rnd()-.5)*v}%)`;
+  const stoneTx=pair(1024,(c,b,px)=>{const rnd=R(11),rows=10,rh=px/rows,j=5;
+    c.fillStyle='#a99f8c';c.fillRect(0,0,px,px);b.fillStyle='#000';b.fillRect(0,0,px,px);
+    for(let r=0;r<rows;r++){let x=-rnd()*120;while(x<px){const w=rh*(1.6+rnd()*2.2),y=r*rh;
+      for(const dx of [0,-px,px]){c.fillStyle=shade(36,67,rnd,8);c.fillRect(x+dx+j/2,y+j/2,w-j,rh-j);
+        const g=c.createLinearGradient(0,y,0,y+rh);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(0,0,0,.10)');c.fillStyle=g;c.fillRect(x+dx+j/2,y+j/2,w-j,rh-j);
+        b.fillStyle=`rgb(${200+rnd()*40|0},${200|0},200)`;b.fillRect(x+dx+j/2,y+j/2,w-j,rh-j)}x+=w}}
+    speck(c,px,9000,3,['#6d6455','#f3ebdc','#8e8471'],rnd);speck(b,px,6000,3,['#000','#fff'],rnd)});
+  const concTx=pair(512,(c,b,px)=>{const rnd=R(5);c.fillStyle='#bdb9b1';c.fillRect(0,0,px,px);b.fillStyle='#bbb';b.fillRect(0,0,px,px);
+    for(let i=0;i<260;i++){c.fillStyle=rnd()<.5?'#a9a59c':'#cdc9c1';c.globalAlpha=.08;c.beginPath();c.arc(rnd()*px,rnd()*px,10+rnd()*50,0,7);c.fill()}c.globalAlpha=1;
+    speck(c,px,5000,2,['#8f8b83','#e0ddd6'],rnd);
+    c.strokeStyle='rgba(70,66,60,.35)';b.strokeStyle='#555';c.lineWidth=b.lineWidth=2;
+    for(const k of [0,px/2]){for(const x of [c,b]){x.beginPath();x.moveTo(0,k+1);x.lineTo(px,k+1);x.moveTo(k+1,0);x.lineTo(k+1,px);x.stroke()}}
+    for(let i=0;i<4;i++)for(let k=0;k<4;k++){const x=px/8+i*px/4,y=px/8+k*px/4;for(const z of [c,b]){z.fillStyle=z===c?'#6f6b64':'#333';z.beginPath();z.arc(x,y,4,0,7);z.fill()}}});
+  const woodTx=pair(512,(c,b,px)=>{const rnd=R(9),n=20,bw=px/n;
+    for(let i=0;i<n;i++){c.fillStyle=`hsl(${26+rnd()*8},${32+rnd()*14}%,${38+rnd()*12}%)`;c.fillRect(i*bw,0,bw,px);b.fillStyle='#ccc';b.fillRect(i*bw,0,bw,px);
+      for(let k=0;k<14;k++){c.strokeStyle=rnd()<.5?'rgba(60,35,18,.25)':'rgba(255,220,170,.12)';c.lineWidth=1+rnd()*1.5;const x=i*bw+rnd()*bw;c.beginPath();c.moveTo(x,0);c.bezierCurveTo(x+rnd()*6-3,px/3,x+rnd()*6-3,px*2/3,x,px);c.stroke()}
+      c.fillStyle='rgba(25,15,8,.75)';c.fillRect(i*bw,0,2,px);b.fillStyle='#000';b.fillRect(i*bw,0,3,px)}});
+  const paveTx=pair(512,(c,b,px)=>{const rnd=R(3),n=5,s=px/n;c.fillStyle='#7d7970';c.fillRect(0,0,px,px);b.fillStyle='#000';b.fillRect(0,0,px,px);
+    for(let i=0;i<n;i++)for(let k=0;k<n;k++){c.fillStyle=`hsl(40,6%,${66+(rnd()-.5)*8}%)`;c.fillRect(i*s+2,k*s+2,s-4,s-4);b.fillStyle='#ddd';b.fillRect(i*s+2,k*s+2,s-4,s-4)}
+    speck(c,px,4000,2,['#5d5a54','#d8d4cb'],rnd)});
+  const grassTx=pair(512,(c,b,px)=>{const rnd=R(17);c.fillStyle='#4d6a2c';c.fillRect(0,0,px,px);b.fillStyle='#777';b.fillRect(0,0,px,px);
+    for(let i=0;i<26000;i++){const x=rnd()*px,y=rnd()*px,l=3+rnd()*7;c.strokeStyle=`hsl(${78+rnd()*30},${35+rnd()*25}%,${22+rnd()*26}%)`;c.globalAlpha=.7;c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x+(rnd()-.5)*3,y-l);c.stroke();
+      if(i%3==0){b.strokeStyle=rnd()<.5?'#fff':'#222';b.beginPath();b.moveTo(x,y);b.lineTo(x,y-l);b.stroke()}}c.globalAlpha=1});
+
+  // lit interior seen through glass at night: warm ceiling wash, furniture and plants in silhouette
+  const roomTx=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),rnd=R(41);
+    const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#ffd9a0');g.addColorStop(.45,'#e9a45c');g.addColorStop(1,'#7a4a24');x.fillStyle=g;x.fillRect(0,0,256,256);
+    for(let i=0;i<6;i++){const cx=rnd()*256,r=g2=>g2;const rg=x.createRadialGradient(cx,10,2,cx,10,70);rg.addColorStop(0,'rgba(255,245,220,.9)');rg.addColorStop(1,'rgba(255,245,220,0)');x.fillStyle=rg;x.fillRect(0,0,256,120)}
+    x.fillStyle='rgba(40,22,10,.85)';for(let i=0;i<7;i++){const w=14+rnd()*40,h=30+rnd()*70;x.fillRect(rnd()*256,256-h,w,h)}
+    x.fillStyle='rgba(30,20,10,.7)';for(let i=0;i<3;i++){const px=rnd()*256;x.beginPath();x.ellipse(px,170,18,34,0,0,7);x.fill();x.fillRect(px-3,190,6,66)}
+    const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t})();
+  const S=(o)=>new T.MeshStandardMaterial(Object.assign({envMapIntensity:.22},o));
+  const mat={
+    s:S({map:stoneTx[0],bumpMap:stoneTx[1],bumpScale:.035,roughness:.92}),
+    c:S({map:concTx[0],bumpMap:concTx[1],bumpScale:.02,roughness:.88}),
+    t:S({map:woodTx[0],bumpMap:woodTx[1],bumpScale:.025,roughness:.78}),
+    pave:S({map:paveTx[0],bumpMap:paveTx[1],bumpScale:.02,roughness:.9}),
+    grass:S({map:grassTx[0],bumpMap:grassTx[1],bumpScale:.04,roughness:1}),
+    g:new T.MeshPhysicalMaterial({color:0x1b2428,metalness:.2,roughness:.04,clearcoat:.6,clearcoatRoughness:.03,reflectivity:.6,envMapIntensity:.9,emissive:0xffffff,emissiveMap:roomTx,emissiveIntensity:0}),
+    w:new T.MeshPhysicalMaterial({color:0x1f3d44,metalness:.1,roughness:.02,clearcoat:1,envMapIntensity:1.4}),
+    m:S({color:0x2a2a28,metalness:.7,roughness:.35}),
+    bark:S({color:0x4a3a2b,roughness:1}),
+    leaf:[0x2f4a1c,0x3b5a22,0x476a28,0x2a4018].map(c=>S({color:c,roughness:.95,envMapIntensity:.25})),
+    hill:S({color:0x48612f,roughness:1}),
+    skin:S({color:0xc69c7a,roughness:.7}),cloth:[0x2d3540,0x6a5d4d,0x8b2f22,0xd8d2c4,0x3e4a3a].map(c=>S({color:c,roughness:.9}))
+  };
+  const TILE={s:4,c:4.8,t:3,pave:3};
+  const uvBox=(g,w,h,d,tile)=>{const uv=g.attributes.uv,dims=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
+    for(let f=0;f<6;f++)for(let v=0;v<4;v++){const i=f*4+v;uv.setXY(i,uv.getX(i)*dims[f][0]/tile,uv.getY(i)*dims[f][1]/tile)}};
+  const box=(w,h,d,m)=>{const g=new T.BoxGeometry(w,h,d);if(TILE[m])uvBox(g,w,h,d,TILE[m]);g.translate(0,h/2,0);const o=new T.Mesh(g,mat[m]);o.castShadow=o.receiveShadow=true;return o};
+
+  // lights, sky, environment
+  const hemi=new T.HemisphereLight(0xbcd4ff,0x5d5a44,.4),sun=new T.DirectionalLight(0xffffff,2.4),moon=new T.DirectionalLight(0x8fa6d6,0);
+  sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:1,far:160});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
+  moon.position.set(-30,40,20);scene.add(hemi,sun,sun.target,moon);
+  const lamps=[0,1,2,3].map(()=>{const l=new T.PointLight(0xffb76b,0,22,2);scene.add(l);return l});
+  scene.fog=new T.FogExp2(0xc9d6df,.003);
+  const pmrem=new T.PMREMGenerator(renderer);let envRT=null,sky=null;
+  const envScene=new T.Scene();
+  if(T.Sky){sky=new T.Sky();sky.scale.setScalar(3000);const u=sky.material.uniforms;u.turbidity.value=7;u.rayleigh.value=1.6;u.mieCoefficient.value=.005;u.mieDirectionalG.value=.8;scene.add(sky)}
+  const starG=new T.BufferGeometry(),sp=[],sr=R(77);for(let i=0;i<900;i++){const th=sr()*6.283,ph=Math.acos(sr()*.95);sp.push(Math.sin(ph)*Math.cos(th)*2500,Math.cos(ph)*2500,Math.sin(ph)*Math.sin(th)*2500)}
+  starG.setAttribute('position',new T.Float32BufferAttribute(sp,3));
+  const stars=new T.Points(starG,new T.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));scene.add(stars);
+
+  // ground, distant trees and hills (fixed)
+  const gGeo=new T.PlaneGeometry(900,900);const gu=gGeo.attributes.uv;for(let i=0;i<gu.count;i++)gu.setXY(i,gu.getX(i)*900/5,gu.getY(i)*900/5);
+  const ground=new T.Mesh(gGeo,mat.grass);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+  const blob=k=>{const g=new T.IcosahedronGeometry(1,2),p=g.attributes.position,v=new T.Vector3(),n=[];
+    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const f=1+.16*Math.sin(v.x*4.1+k)*Math.cos(v.y*3.3-k)+.1*Math.sin(v.z*5.7+k*2);n.push(...v.clone().normalize().toArray());v.multiplyScalar(f);p.setXYZ(i,v.x,v.y,v.z)}
+    g.setAttribute('normal',new T.Float32BufferAttribute(n,3));return g};
+  const blobs=[blob(1),blob(2.3),blob(3.7)],trunkG=new T.CylinderGeometry(.09,.16,1,7);trunkG.translate(0,.5,0);
+  const tree=(x,z,s,rnd,shadow=true)=>{const g=new T.Group(),tk=new T.Mesh(trunkG,mat.bark);tk.scale.set(s,2.6*s,s);tk.castShadow=shadow;g.add(tk);
+    const n=5+(rnd()*4|0);for(let i=0;i<n;i++){const m=new T.Mesh(blobs[(rnd()*3)|0],mat.leaf[(rnd()*4)|0]);const r=(.85+rnd()*.7)*s;m.scale.set(r,r*(.8+rnd()*.3),r);
+      m.position.set((rnd()-.5)*1.8*s,(2.9+rnd()*1.6)*s,(rnd()-.5)*1.8*s);m.rotation.y=rnd()*6;m.castShadow=shadow;m.receiveShadow=true;g.add(m)}
+    g.position.set(x,0,z);return g};
+  {const rnd=R(31);for(let i=0;i<90;i++){const a=rnd()*6.283,r=58+rnd()*70;scene.add(tree(Math.cos(a)*r,Math.sin(a)*r,1.1+rnd()*.9,rnd,false))}
+   for(let i=0;i<9;i++){const a=i/9*6.283+rnd(),r=190+rnd()*120,h=new T.Mesh(new T.SphereGeometry(1,24,12),mat.hill);h.scale.set(70+rnd()*60,12+rnd()*18,70+rnd()*60);h.position.set(Math.cos(a)*r,-4,Math.sin(a)*r);scene.add(h)}}
+
+  const person=(x,z,rnd)=>{const g=new T.Group(),c=mat.cloth[(rnd()*5)|0],legs=new T.Mesh(new T.CylinderGeometry(.13,.11,.86,8),mat.cloth[0]);legs.position.y=.43;
+    const body=new T.Mesh(new T.CylinderGeometry(.17,.19,.62,10),c);body.position.y=1.17;const head=new T.Mesh(new T.SphereGeometry(.11,12,10),mat.skin);head.position.y=1.62;
+    for(const m of [legs,body,head]){m.castShadow=true;g.add(m)}g.position.set(x,0,z);g.rotation.y=rnd()*6;return g};
+  const mullions=(g,b)=>{const [x,y,z,w,h,d]=b;if(h<1.2)return;const add=(mw,mh,md,px,py,pz)=>{const o=box(mw,mh,md,'m');o.position.set(px,py,pz);g.add(o)};
+    const run=(len,along,cx,cz,dep)=>{const n=Math.max(1,Math.round(len/1.6));for(let i=0;i<=n;i++){const o=-len/2+i*len/n;along==='x'?add(.07,h,dep,cx+o,y,cz):add(dep,h,.07,cx,y,cz+o)}
+      along==='x'?(add(len,.08,dep,cx,y,cz),add(len,.08,dep,cx,y+h-.08,cz)):(add(dep,.08,len,cx,y,cz),add(dep,.08,len,cx,y+h-.08,cz))};
+    if(d<=.25)run(w,'x',x,z,d+.06);else if(w<=.25)run(d,'z',x,z,w+.06);else{run(w,'x',x,z+d/2,.1);run(w,'x',x,z-d/2,.1);run(d,'z',x+w/2,z,.1);run(d,'z',x-w/2,z,.1)}};
+
+  let model=new T.Group(),items=[],t0=0;scene.add(model);
+  // Olive Court Villa: built once, on first need, then shown in the stage, in its card, or both
+  let villa=null,nightNow=0,lampPos=[];
+  const getVilla=()=>{if(!villa&&OC){villa=OC.build(T,renderer);villa.group.visible=false;villa.setNight(nightNow);scene.add(villa.group)}return villa};
+  // each place that shows the villa keeps its own view; y is how far each layer is lifted off, in feet
+  const viewState=()=>({i:0,y:{g1:46,roof:46}}),stageV=viewState(),cardV=viewState();
+  const stepView=(st,dt)=>{const up=OC.views[st.i][2].up;for(const k in st.y){const to=up[k]*46;st.y[k]+=(to-st.y[k])*(reduce?1:1-Math.exp(-dt*4));if(Math.abs(to-st.y[k])<.02)st.y[k]=to}};
+  const layVilla=st=>{for(const k in st.y){const g=villa.layers[k];g.position.y=st.y[k];g.visible=st.y[k]<44}};
+  const setLamps=a=>lamps.forEach((l,i)=>{const p=a[i]||[0,-50,0];l.position.set(p[0],p[1],p[2])});
+  const setView=(st,box,i)=>{st.i=i;box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.v===i)))};
+  for(const [st,id] of [[stageV,'stageViews'],[cardV,'cardViews']])$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setView(st,$(id),+b.dataset.v)});
+  const build=p=>{scene.remove(model);model=new T.Group();items=[];const rnd=R(p.n.length*97);
+    if(!p.villa){
+    const bx=p.b.filter(b=>b[6]!=='w'),x0=Math.min(...bx.map(b=>b[0]-b[3]/2))-2.5,x1=Math.max(...bx.map(b=>b[0]+b[3]/2))+2.5,z0=Math.min(...bx.map(b=>b[2]-b[5]/2))-2.5,z1=Math.max(...bx.map(b=>b[2]+b[5]/2))+3.5;
+    const pg=new T.PlaneGeometry(x1-x0,z1-z0),pu=pg.attributes.uv;for(let i=0;i<pu.count;i++)pu.setXY(i,pu.getX(i)*(x1-x0)/3,pu.getY(i)*(z1-z0)/3);
+    const pad=new T.Mesh(pg,mat.pave);pad.rotation.x=-Math.PI/2;pad.position.set((x0+x1)/2,.03,(z0+z1)/2);pad.receiveShadow=true;model.add(pad);
+    p.b.forEach((b,i)=>{const m=b[6]==='p'?'s':b[6],o=box(b[3],Math.max(b[4],.05),b[5],m);o.position.set(b[0],b[1]+(m==='w'?-.12:0),b[2]);const g=new T.Group();g.add(o);if(m==='g')mullions(g,b);model.add(g);items.push([g,i*55,'y'])});
+    lampPos=[[x0+3,2.6,z1-1],[x1-3,2.6,z1-1]]}
+    else{getVilla();lampPos=villa.lamps;stageV.y={g1:46,roof:46};setView(stageV,$('stageViews'),0)}
+    $('stageViews').hidden=!p.villa;
+    p.tr.forEach((q,i)=>{const t=tree(q[0],q[1],1+rnd()*.5,rnd);model.add(t);items.push([t,350+i*40,'a'])});
+    p.pp.forEach((q,i)=>{const h=person(q[0],q[1],rnd);model.add(h);items.push([h,700+i*60,'a'])});
+    scene.add(model);t0=performance.now();if(reduce)t0-=1e5};
+
+  // time of day
+  const day=new T.Color(0xc4d3de),gold=new T.Color(0xe8c39a),night=new T.Color(0x0a0f16),tmp=new T.Color(),sv=new T.Vector3();
+  let envPending=false;
+  const light=h=>{const f=(h-6)/14,el=h<=20?58*Math.sin(Math.PI*Math.min(1,Math.max(0,f)))-4:-4-(h-20)*6,az=(f*200-100)*Math.PI/180;
+    const elr=el*Math.PI/180;sv.setFromSphericalCoords(1,Math.PI/2-elr,az);
+    const n=Math.min(1,Math.max(0,(2-el)/8)),gd=Math.min(1,Math.max(0,1-el/16))*(1-n);
+    sun.position.copy(sv).multiplyScalar(80);sun.intensity=3.8*Math.min(1,Math.max(0,Math.sin(elr)*3));sun.color.setHSL(.09,gd*.9,1-gd*.28);
+    hemi.intensity=.1*(1-n)+.05*n;moon.intensity=.22*n;lamps.forEach(l=>l.intensity=1.1*n);
+    mat.g.emissiveIntensity=1.1*n;mat.g.color.setHex(n>.5?0x120d08:0x1b2428);stars.material.opacity=n*.9;nightNow=n;if(villa)villa.setNight(n);renderer.toneMappingExposure=.4+n*.32;
+    tmp.copy(day).lerp(gold,gd*.8).lerp(night,n);scene.fog.color.copy(tmp);
+    if(sky){sky.material.uniforms.sunPosition.value.copy(sv);sky.material.uniforms.rayleigh.value=1.6+gd*1.4;if(!envPending){envPending=true;requestAnimationFrame(()=>{envPending=false;envScene.add(sky);const rt=pmrem.fromScene(envScene,0,.1,4000);scene.add(sky);if(envRT)envRT.dispose();envRT=rt;scene.environment=rt.texture})}}
+    else scene.background=tmp.clone();
+    stage.toggleAttribute('data-night',n>.5);
+    const hh=Math.floor(h),mm=Math.round((h-hh)*60);$('sunT').textContent=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`};
+  let touched=false;const sunIn=$('sun');
+  const theme=()=>{if(!touched){sunIn.value=isDark()?'20.5':'15';light(+sunIn.value)}};
+  sunIn.addEventListener('input',()=>{touched=true;light(+sunIn.value)});
+
+  // camera orbit
+  const orbit=()=>({th:.55,target:.55,drag:null,r:31,h:7.5,y:3}),so=orbit(),co=orbit();let last=performance.now();
+  const seen=new Map([[stage,true]]),io=new IntersectionObserver(es=>es.forEach(e=>seen.set(e.target,e.isIntersecting)),{rootMargin:'60px'});io.observe(stage);
+  let pxW=0,pxH=0;
+  const fit=a=>Math.min(1.9,Math.max(1,1.2/a));
+  const size=()=>{pxW=stage.clientWidth;pxH=stage.clientHeight;renderer.setSize(pxW,pxH,false)};
+  const ro=new ResizeObserver(size);ro.observe(stage);
+  const mo=new MutationObserver(theme);mo.observe(root,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
+  const dragTurn=(el,hit,o)=>{el.addEventListener('pointerdown',e=>{if(e.target!==hit)return;o.drag={x:e.clientX,r:o.target};el.setPointerCapture(e.pointerId)});
+    el.addEventListener('pointermove',e=>{if(o.drag)o.target=o.drag.r-(e.clientX-o.drag.x)*.006});
+    const end=()=>{o.drag=null};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)};
+  const pic=$('villaPic'),cv=$('villaCv'),cx=cv.getContext('2d');
+  dragTurn(stage,renderer.domElement,so);dragTurn(pic,cv,co);io.observe(pic);
+  $('rl').onclick=()=>{so.target-=Math.PI/4};$('rr').onclick=()=>{so.target+=Math.PI/4};
+  const ease=x=>1-(1-x)**3;
+  const HOUSE={r:31,h:7.5,y:3};
+  const aim=(o,v,dt,aspect)=>{const a=reduce?1:1-Math.exp(-dt*4.5),d=fit(aspect);if(!o.drag&&!reduce)o.target+=dt*.045;o.th+=(o.target-o.th)*a;for(const k of ['r','h','y'])o[k]+=(v[k]-o[k])*a;
+    cam.aspect=aspect;cam.updateProjectionMatrix();cam.position.set(Math.sin(o.th)*o.r*d,o.h*d,Math.cos(o.th)*o.r*d);cam.lookAt(0,o.y+(v===HOUSE&&d>1.3?1:0),0)};
+  const drawCard=dt=>{const w=pic.clientWidth,h=Math.min(pic.clientHeight,pxH),vw=Math.min(w,pxW);if(!w||!h||!getVilla())return;
+    stepView(cardV,dt);layVilla(cardV);model.visible=false;villa.group.visible=true;setLamps(villa.lamps);aim(co,OC.views[cardV.i][2],dt,vw/h);
+    const pr=renderer.getPixelRatio(),W=Math.round(vw*pr),H=Math.round(h*pr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+    renderer.setViewport(0,0,vw,h);renderer.setScissor(0,0,vw,h);renderer.setScissorTest(true);renderer.render(scene,cam);renderer.setScissorTest(false);renderer.setViewport(0,0,pxW,pxH);
+    cx.drawImage(renderer.domElement,0,renderer.domElement.height-H,W,H,0,0,W,H);pic.classList.add('live');model.visible=true};
+  const loop=now=>{const dt=Math.min(.25,(now-last)/1000);last=now;
+    if(seen.get(pic))drawCard(dt);
+    if(seen.get(stage)){const v=P[cur].villa&&villa;
+      if(v){stepView(stageV,dt);layVilla(stageV)}if(villa)villa.group.visible=!!v;setLamps(lampPos);
+      aim(so,v?OC.views[stageV.i][2]:HOUSE,dt,pxW/pxH);
+      for(const [o,dl,k] of items){const e=ease(Math.min(1,Math.max(0,(now-t0-dl)/700))),s=Math.max(.001,e);if(k==='y')o.scale.y=s;else o.scale.setScalar(s)}
+      renderer.render(scene,cam)}
+    requestAnimationFrame(loop)};
+  size();theme();gl={build};requestAnimationFrame(loop);
+  stage.querySelector('.load')?.remove();
+}catch(err){console.error(err);stage.classList.add('nogl');stage.querySelector('.load')?.remove();stage.insertAdjacentHTML('beforeend','<p>The 3D view needs WebGL, which this browser has turned off. The drawings below show each project.</p>')}
+
+const pick=(i,scroll)=>{cur=i;const p=P[i];
+  document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.i===i)));
+  $('capName').textContent=p.n;$('capSub').textContent=p.s;
+  $('meta').innerHTML=metaHTML(p);
+  if(gl)gl.build(p);if(scroll)stage.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)pick(+b.dataset.i)});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pick(+b.dataset.i,true)});
+pick(0);
+}
+</script>
+</body>
+</html>
