@@ -1,5 +1,5 @@
-// Olive Court Villa: the furnished 3D model and front elevation for the Ashlar site.
-// The plan data, materials and geometry come from the villa's own drawing set (index_1.html); if the design changes there, change it here too.
+// Olive Court Villa: the furnished 3D model and 2D drawings for the Ashlar site.
+// The plan data, materials and geometry come from the villa's own drawing set (olive-court-villa.html); if the design changes there, change it here too.
 // Units inside are feet (x left to right, z front to back); build() returns a group scaled to metres with the front facing +z.
 window.OliveCourt=(()=>{
 const FT=.3048;
@@ -57,32 +57,55 @@ const FURN=[
  ['washer',34.2,26.6,180,0,2.3,2.3],['washer',36.6,26.6,180,0,2.3,2.3],['counter',39.6,26.67,180,0,3.6,2],['wh',44.6,23.3,0,0,2,2],['ahu',42.0,23.2,0,0,2.6,2.2],
  ['daybed',17.9,3.5,90,1,6.5,3],['desk',24,7.67,180,1,4.6,2],['chair',24,6.2,0,1,1.6,1.6],['arm',19.9,0.6,40,1,2.8,2.8],['rug',22,3.6,0,1,8,6],['plant',30.7,-0.7,0,1,1.4,1.4],['guard',28.75,5.75,0,1,5.5,5.5]
 ];
-// front elevation as SVG, drawn from the same wall and opening data
-const elevation=()=>{
-  const x0=-8,x1=60,H=32,Y=v=>+(H-3-v).toFixed(2),X=v=>+(v-x0).toFixed(2),ink='stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"';
-  const rect=(x,y,w,h,f,st=ink)=>`<rect x="${X(x)}" y="${Y(y+h)}" width="${w}" height="${h}" fill="${f}" ${st}/>`;
-  const poly=(p,f,st=ink)=>`<polygon points="${p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="${f}" ${st} stroke-linejoin="round"/>`;
-  const arch=(x,y,w,h,f,st=ink)=>`<path d="M${X(x)} ${Y(y)}V${Y(y+h-w/2)}a${w/2} ${w/2} 0 0 1 ${w} 0V${Y(y)}Z" fill="${f}" ${st}/>`;
-  const line=(a,b,c,d,w=.8)=>`<path d="M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}" fill="none" stroke="var(--ink)" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
-  const cyp=(x,h)=>`<path d="M${X(x-1.3)} ${Y(0)}C${X(x-1.9)} ${Y(h*.45)} ${X(x-.6)} ${Y(h*.85)} ${X(x)} ${Y(h)}C${X(x+.6)} ${Y(h*.85)} ${X(x+1.9)} ${Y(h*.45)} ${X(x+1.3)} ${Y(0)}Z" fill="#5c6a4b"/>`;
-  const wall='var(--stucco)',tile='var(--tile)',stone='var(--stoneF)';
-  const opening=(wx,base,o)=>{const [off,w,sill,head,,ar,tag]=o,x=wx+off,y=base+sill,h=head-sill,door=tag==='D1';let s=ar?arch(x,y,w,h,door?'var(--timb)':'var(--glass)'):rect(x,y,w,h,'var(--glass)');
-    const n=tag==='D1'||tag==='D9'?2:w>4?4:2;for(let i=1;i<n;i++)s+=line(x+i*w/n,y,x+i*w/n,y+h-(ar?w/2-Math.sqrt(Math.max(0,(w/2)**2-(i*w/n-w/2)**2)):0));if(ar)s+=line(x,y+h-w/2,x+w,y+h-w/2);return s};
-  let s=cyp(-5.2,15)+cyp(-3.4,17)+cyp(56.6,18)+cyp(58.3,16)+`<line x1="0" x2="${x1-x0}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
-  s+=rect(-2.6,0,2.3,17.3,wall)+rect(-2.85,17.3,2.8,.6,tile);
-  s+=rect(46,0,8,8,wall)+rect(45.8,8,8.6,.35,tile)+arch(48,0,4,7,'var(--board)');for(let i=1;i<8;i++)s+=line(48+i*.5,0,48+i*.5,5+Math.sqrt(4-(i*.5-2)**2),.6);
-  const wing=(a,b,rise,oL,oR)=>{const m=(a+b)/2;return rect(a,FL,b-a,10,wall)+poly([[a,FL+10],[b,FL+10],[m,FL+10+rise]],wall)+poly([[a-oL,FL+10-oL*5/12],[m,FL+10+rise],[b+oR,FL+10-oR*5/12],[b+oR,FL+10.7-oR*5/12],[m,FL+10.8+rise],[a-oL,FL+10.7-oL*5/12]],tile)};
-  s+=wing(0,16,3.33,1.25,0)+wing(32,46,2.92,0,1.25)+rect(0,0,46,FL,stone);
-  const e=FL+10+9.6,ye=e-1.6*5/12,yr=ye+7.1*5/12;s+=rect(16,FL,16,e-FL,wall)+poly([[14.4,ye],[33.6,ye],[26.5,yr],[21.5,yr]],tile);
-  for(let i=1;i<32;i++){const x=14.4+i*.6,t=Math.max(0,Math.min(1,x<21.5?(x-14.4)/7.1:x>26.5?(33.6-x)/7.1:1));s+=line(x,ye,x,ye+(yr-ye)*t,.35)}
-  WALLS.filter(w=>['E1','E7','E8','T1'].includes(w[0])).forEach(w=>w[8].forEach(o=>{s+=opening(w[1],w[7]?FL+10:FL,o)}));
-  s+=rect(21.8,12.0,4.4,.25,stone)+line(21.9,15.2,26.1,15.2,1.2);for(let i=0;i<=10;i++)s+=line(21.9+i*.42,12.2,21.9+i*.42,15.2,.6);
-  for(let i=2;i>=0;i--)s+=rect(20.25,0,7.5,FL-i*.5,stone);
-  [[1,15],[33,45]].forEach(([a,b])=>{s+=rect(a,0,b-a,1.6,stone);for(let x=a+.6;x<b-.3;x+=.75)s+=`<circle cx="${X(x)}" cy="${Y(1.95)}" r=".5" fill="${Math.round(x*4)%3?'#8b86b8':'#8a9670'}"/>`});
-  [[14.9,4.2],[15.3,5.6],[14.6,6.9],[15.1,8.2],[14.2,9.3],[13.1,9.9],[11.9,10.4],[14.9,10.2]].forEach(([x,y],i)=>{s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${.65+i%3*.12}" fill="${i%3?'#b8477a':'#6e7a52'}"/>`});
-  [[18.6],[30]].forEach(([x])=>{s+=`<g fill="var(--red)"><rect x="${X(x-.55)}" y="${Y(4.3)}" width="1.1" height="4.3"/><circle cx="${X(x)}" cy="${Y(5)}" r=".58"/></g>`});
-  return `<svg viewBox="0 0 ${x1-x0} ${H}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${s}</svg>`;
-};
+// ---- 2D drawings, taken from the same walls, rooms and furniture as the model ----
+const mx=x=>(x-23)*FT,mz=z=>-(z-13)*FT,r3=v=>+v.toFixed(3);
+const KIND={coffee:'box',console:'box',side:'box',counter:'box',island:'box',bench:'box',night:'box',desk:'box',dresser:'wardrobe',table:'box',toilet:'wc',washer:'fridge',wh:'round',ahu:'box',daybed:'sofa',guard:'void',hood:'skip'};
+const floors=()=>[0,1].map(L=>({n:L?'Tower floor plan':'Ground floor plan',y:(L?FL+10.6:FL)*FT,
+  rooms:ROOMS.filter(r=>r.L===L).map(r=>[r.n,mx(r.x0),mz(r.z1),mx(r.x1),mz(r.z0),{'Living':[.2,1.1],'Dining':[0,0],'Kitchen':[0,.15],'Primary bedroom':[0,1.3],'Foyer':[-.9,-.5],'Tower retreat':[-.2,.3],'Bedroom 2':[0,.9]}[r.n]]),
+  walls:WALLS.filter(w=>w[7]===L).map(([,ax,az,bx,bz,t,,,ops])=>[mx(ax),mz(az),mx(bx),mz(bz),t*FT,ops.map(([o,w,,,k,,tag,sw])=>[o*FT,w*FT,tag==='D1'||tag==='D9'?'D':k,-(sw||1),0])]),
+  fur:FURN.filter(f=>f[4]===L&&!(L===0&&f[0]==='guard')).map(([t,x,z,r,,w,d])=>[KIND[t]||t,mx(x),mz(z),r,w*FT,d*FT]),
+  out:L?[['',mx(22),mz(-2.3),mx(26),mz(-3.2)]]:[['Courtyard',mx(46),mz(28),mx(54),mz(0),'color-mix(in srgb,var(--board) 45%,transparent)'],...[0,1,2].map(i=>['',mx(20.25),mz(-2-1.33*i),mx(27.75),mz(-2-1.33*(i+1))]),['',mx(-2.6),mz(9.5),mx(-.3),mz(6.5),'var(--ink)']],
+  dash:L?[[mx(14.4),mz(10.6),mx(33.6),mz(-3.6),'Eaves above']]:[]}));
+const ink=(w=1)=>`stroke="var(--ink)" stroke-width="${w}" vector-effect="non-scaling-stroke" stroke-linejoin="round"`;
+// pen for a view: u runs to the right in feet, y is feet above ground
+const pen=U=>{const X=v=>r3(U(v)),Y=v=>r3(-v*FT),k=Math.sign(U(1)-U(0));
+  const poly=(p,f,w=1)=>`<polygon points="${p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="${f}" ${w?ink(w):''}/>`;
+  const rect=(a,y,w,h,f,s=1)=>poly([[a,y],[a+w,y],[a+w,y+h],[a,y+h]],f,s);
+  const line=(a,b,c,d,w=.8)=>`<path d="M${X(a)} ${Y(b)}L${X(c)} ${Y(d)}" fill="none" ${ink(w)}/>`;
+  const arch=(a,y,w,h,f)=>{const q=r3(w/2*FT);return `<path d="M${X(a)} ${Y(y)}V${Y(y+h-w/2)}A${q} ${q} 0 0 ${k>0?1:0} ${X(a+w)} ${Y(y+h-w/2)}V${Y(y)}Z" fill="${f}" ${ink()}/>`};
+  const opening=(wx,base,o)=>{const [off,w,sill,head,,ar,tag]=o,a=wx+off,y=base+sill,h=head-sill;let s=ar?arch(a,y,w,h,tag==='D1'?'var(--timb)':'var(--glass)'):rect(a,y,w,h,'var(--glass)');
+    s+=line(a+w/2,y,a+w/2,y+h);if(ar)s+=line(a,y+h-w/2,a+w,y+h-w/2);return s};
+  return {poly,rect,line,arch,opening}};
+const wall='var(--stucco)',tile='var(--tile)',stone='var(--stoneF)',wallBy=id=>WALLS.find(w=>w[0]===id);
+const elev=side=>{
+  if(side==='S'){const {poly,rect,line,arch,opening}=pen(mx),e=FL+19.6,ye=e-1.6*5/12,yr=ye+7.1*5/12;let s=rect(-2.6,0,2.3,17.3,wall)+rect(-2.85,17.3,2.8,.6,tile)+rect(46,0,8,8,wall)+rect(45.8,8,8.6,.35,tile)+arch(48,0,4,7,'var(--board)');
+    const wing=(a,b,rise,oL,oR)=>{const m=(a+b)/2;return poly([[a,FL],[b,FL],[b,FL+10],[m,FL+10+rise],[a,FL+10]],wall)+poly([[a-oL,FL+10-oL*5/12],[m,FL+10+rise],[b+oR,FL+10-oR*5/12],[b+oR,FL+10.8-oR*5/12],[m,FL+10.9+rise],[a-oL,FL+10.8-oL*5/12]],tile)};
+    s+=wing(0,16,3.33,1.25,0)+wing(32,46,2.92,0,1.25)+rect(0,0,46,FL,stone)+rect(16,FL,16,e-FL,wall)+poly([[14.4,ye],[33.6,ye],[26.5,yr],[21.5,yr]],tile);
+    ['E1','E7','E8','T1'].map(wallBy).forEach(w=>w[8].forEach(o=>{s+=opening(w[1],w[7]?FL+10:FL,o)}));
+    s+=rect(21.8,12,4.4,.25,stone)+line(21.9,15.2,26.1,15.2)+[0,1,2,3,4].map(i=>line(21.9+i*1.05,12.2,21.9+i*1.05,15.2)).join('')+rect(1,0,14,1.6,stone)+rect(33,0,12,1.6,stone);
+    for(let i=2;i>=0;i--)s+=rect(20.25,0,7.5,FL-i*.5,stone);
+    return {x0:mx(-2.85),x1:mx(54.4),top:yr*FT,inner:s}}
+  const U=z=>(z-13)*FT,{poly,rect,opening}=pen(U);   // seen from the east, the front of the house is on the left
+  let s=rect(6.5,0,3,17.3,wall)+rect(6.2,17.3,3.6,.6,tile)+rect(9,11.5,20,3.33,tile)+[0,1,2].map(i=>rect(-6+i*1.33,0,4-i*1.33,.5*(i+1),stone)).join('')+rect(-2,FL,11,19.6,wall)+poly([[-3.6,20.43],[10.6,20.43],[3.5,23.4]],tile);
+  wallBy('T3')[8].forEach(o=>{s+=opening(wallBy('T3')[2],FL+10,o)});
+  s+=rect(0,FL,28,10,wall)+rect(-1,FL+9.5,30,3.4,tile);wallBy('E6')[8].forEach(o=>{s+=opening(0,FL,o)});
+  s+=rect(-3.5,0,2.6,1.6,stone)+rect(0,0,28,6.5,wall)+rect(-.2,6.5,28.4,.35,tile)+rect(-.4,0,.8,8,wall)+rect(-.55,8,1.1,.35,tile);
+  return {x0:U(-6),x1:U(29),top:23.4*FT,inner:s}};
+const section=()=>{ // cut east-west, five feet back from the front wall of the wings, looking north
+  const {poly,rect,line,arch}=pen(mx),K='var(--ink)',pn='var(--panel)',e=FL+19.6;let s='';
+  s+=rect(-2.6,0,2.3,17.3,'var(--board)',.75)+rect(46,0,8,6.5,'var(--board)',.75)+poly([[16,11.5],[24,14.83],[32,11.5]],'var(--board)',.75);
+  s+=rect(0,FL,46,10,pn,0)+rect(16,FL+10,16,9.6,pn,0)+poly([[16,e],[32,e],[26.5,23.2],[21.5,23.2]],pn,0)+poly([[0,11.5],[16,11.5],[8,14.83]],pn,0)+poly([[32,11.5],[46,11.5],[39,14.42]],pn,0);
+  s+=rect(-.33,0,46.66,FL-.35,stone)+rect(-.33,FL-.35,46.66,.35,K,0);
+  // beyond: arches and windows on the far side
+  s+=arch(20,FL+3.5,4,3.5,'color-mix(in srgb,var(--glass) 40%,var(--panel))')+rect(22,FL+14.6,4,3.5,'color-mix(in srgb,var(--glass) 40%,var(--panel))');
+  // spiral stair
+  s+=line(28.75,FL,28.75,FL+13.6,2)+Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*1.8,y=FL+(i+1)*10.6/14;return line(28.75,y,28.75+Math.cos(a)*2.7,y,1)}).join('');
+  // cut walls: the living room arch is open below ten feet; the primary bedroom window is cut
+  [[0,FL,10],[32,FL,10]].forEach(([x,y,h])=>{s+=rect(x-.3,y,.6,h,K,0)});s+=rect(15.7,FL+8.5,.6,1.5,K,0)+rect(45.7,FL,.6,2,K,0)+rect(45.7,FL+8,.6,2,K,0)+line(46,FL+2,46,FL+8,1);
+  s+=rect(15.7,FL+10,.6,9.6,K,0)+rect(31.7,FL+10,.6,9.6,K,0)+rect(16,FL+10,10,.6,K,0)+rect(31.5,FL+10,.5,.6,K,0)+rect(0,FL+10,16,.25,K,0)+rect(32,FL+10,14,.25,K,0);
+  s+=poly([[-1.25,10.98],[8,14.83],[16,11.5],[16,12.1],[8,15.45],[-1.25,11.6]],K,0)+poly([[32,11.5],[39,14.42],[47.25,10.98],[47.25,11.6],[39,15.04],[32,12.1]],K,0)+poly([[14.4,20.43],[21.5,23.4],[26.5,23.4],[33.6,20.43],[33.6,20.95],[26.6,23.95],[21.4,23.95],[14.4,20.95]],K,0);
+  s+=rect(53.6,0,.8,6.5,K,0)+rect(53.4,6.5,1.2,.3,tile);
+  const h=(FL+4.6)*FT;return {x0:mx(-2.6),x1:mx(54.6),top:24*FT,inner:s,person:mx(50.5),rooms:[['Living',mx(8),h],['Foyer',mx(21.5),(FL+7.3)*FT],['Tower retreat',mx(21.8),(FL+12.4)*FT],['Primary bedroom',mx(39),h]]}};
 
 const build=(T,renderer)=>{
   const R=(s=>()=>(s=s*16807%2147483647)/2147483647),OX=23,OZ=13,aniso=renderer.capabilities.getMaxAnisotropy();
@@ -258,6 +281,6 @@ const build=(T,renderer)=>{
     // warm lights, metres: entry lanterns, living room, primary bedroom, tower
     lamps:[[24,8,-4],[8,8.5,8],[39,8.5,7],[22,18,4]].map(([x,y,z])=>[(x-OX)*FT,y*FT,-(z-OZ)*FT])};
 };
-return {build,elevation,
+return {build,floors,elev,section,areaM2:ROOMS.reduce((a,r)=>a+(r.x1-r.x0)*(r.z1-r.z0),0)*FT*FT,
   views:[['ext','Exterior',{r:26,h:6,y:3.2,up:{g1:0,roof:0}}],['tower','Tower floor',{r:15,h:17,y:2.6,up:{g1:0,roof:1}}],['ground','Ground floor',{r:15,h:19,y:.6,up:{g1:1,roof:1}}]]};
 })();

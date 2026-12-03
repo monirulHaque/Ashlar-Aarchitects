@@ -3,91 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Olive Court Villa Plans</title>
+<title>Olive Court Villa drawings · Ashlar Architects</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <style>
-/* VOICE an architect's concept set for the client's own Olive Court Villa, in the hushed style of their elevation board
-   IDEA the drawing set: a furnished 3D model first, then numbered sheets (plans, section, schedules, specs) on warm paper
-   PICTURE a live 3D model with three views (ground floor cut-away, tower floor, exterior) plus SVG plans drawn from the same data
-   COLOUR warm paper, charcoal ink, terracotta roof red, olive sage; night theme is the same set on dark board
-   TYPE Jost light with wide tracking for titles (from the client's board), Jost regular for text
-   LAYOUT tracked title across the top, full-width model, figure row, then sheets; phone stacks title, model, controls */
-:root{color-scheme:light dark;--bg:light-dark(#f4f1eb,#151513);--paper:light-dark(#fbfaf7,#1c1c19);--ink:light-dark(#2a2622,#ece7de);--mute:light-dark(#6c655c,#a8a196);--line:light-dark(#ddd6ca,#33312c);--terra:light-dark(#b0562f,#d77a4f);--sage:light-dark(#6f7d55,#a3b385);--wall:light-dark(#2a2622,#e4ddd1);--fur:light-dark(#9a9184,#7d776d)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:400;margin:0;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(28px,5vw,48px);font-weight:300;letter-spacing:.32em;text-indent:.32em;text-align:center}
-h2{font-size:clamp(24px,3vw,32px);font-weight:400;letter-spacing:.04em}
-h3{font-size:18px;font-weight:500;margin:22px 0 8px}
-p{margin:0 0 12px;max-width:70ch}
-.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin-inline:auto}
-header.band{padding-bottom:20px;text-align:center}
-.sub{color:var(--mute);margin:12px auto 0;max-width:60ch;text-align:center}
-.stage{position:relative;height:clamp(380px,72svh,780px);background:#cfd8de;touch-action:pan-y;cursor:grab;border-block:1px solid var(--line)}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.load{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#3d4246}
-.nogl{display:grid;place-items:center;text-align:center;padding:24px;color:#3d4246}
+/* the drawing set: sheets, schedules and the plan model; everything else is in css/site.css */
+:root{--paper:var(--panel);--terra:var(--red);--sage:light-dark(#6f7d55,#a3b385);--wall:var(--ink)}
+html{scroll-padding-top:calc(var(--nav) + 56px)}
+h3{margin:22px 0 8px;font-size:18px}
+.proj-top{padding-block:28px 24px}
+.stage{position:relative;height:clamp(400px,72svh,780px);border-block:1px solid var(--line)}
+.stage .load,.nogl{display:grid;place-items:center;text-align:center;color:var(--mute);margin:0;padding:24px}
+.stage .load{position:absolute;inset:0}
 .ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding-block:16px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:2px;min-height:44px;padding:8px 14px;cursor:pointer}
-button:hover{border-color:var(--ink)}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.icon{width:44px;padding:0;font-size:18px}
-:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;border-top:1px solid var(--ink);margin:0}
-.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
-.figs dt{font-size:13px;color:var(--mute)}
-.figs dd{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:300;white-space:nowrap}
-.note{font-size:13px;color:var(--mute)}
-.warn{border:1px solid var(--terra);padding:14px 16px;background:var(--paper);font-size:15px;max-width:none}
-.warn b{color:var(--terra)}
-nav.sheets{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
-nav.sheets .wrap{display:flex;gap:4px 18px;overflow-x:auto;padding-block:4px}
-nav.sheets a{flex:none;text-decoration:none;color:var(--ink);padding:10px 2px;font-size:15px;white-space:nowrap}
-nav.sheets a:hover{color:var(--terra)}
-.sheet{background:var(--paper);border:1px solid var(--line);margin-top:28px}
-.tb{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line)}
-.tb b{font-weight:500;letter-spacing:.06em}
+.ctrl button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;min-height:44px;border-radius:2px;cursor:pointer}
+.ctrl button:hover{border-color:var(--ink)}
+.ctrl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctrl .icon{width:44px;padding:0;font-size:18px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));border-top:1px solid var(--line);margin:0}
+.figs div{padding:16px 12px 16px 0}
+.figs dt{font-size:14px;color:var(--mute)}
+.figs dd{margin:0;font-weight:600;white-space:nowrap}
+.warn{border:1px solid var(--line);border-left:4px solid var(--red);padding:16px 20px;background:var(--panel);font-size:15px;max-width:none}
+nav.index{position:sticky;top:var(--nav);z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav.index .wrap{display:flex;gap:4px 24px;overflow-x:auto}
+nav.index a{flex:none;text-decoration:none;padding:12px 0;font-size:15px;font-weight:500;white-space:nowrap}
+nav.index a:hover{color:var(--red)}
+.sheet{display:block;margin-top:24px}
+.tb{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline;padding:14px 20px;border-bottom:1px solid var(--line)}
+.tb b{font-size:17px}
 .tb span{color:var(--mute);font-size:14px}
 .draw{overflow-x:auto;padding:8px}
 .draw svg{display:block;width:100%;min-width:860px;height:auto}
 .draw.sm svg{min-width:620px;max-width:760px;margin-inline:auto}
-.body{padding:18px}
-svg text{font-family:Jost,system-ui,sans-serif;fill:var(--ink)}
+.draw svg text{fill:var(--ink);font-stretch:86%;letter-spacing:0}
+.body{padding:20px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:500;font-size:14px;color:var(--mute)}
+th{font-weight:600;font-size:14px;color:var(--mute)}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-tfoot td{font-weight:600;border-top:1px solid var(--ink)}
+tfoot td{font-weight:700;border-top:1px solid var(--ink)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .cols ul{margin:0 0 8px;padding-left:18px}
 .cols li{margin-bottom:6px}
-.seq{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.seq{display:grid;margin:0;padding:0;list-style:none}
 .seq li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:6px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
-.seq b{font-weight:500}
 .seq .wk{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
 .bar{height:8px;background:var(--line);margin-top:6px;position:relative}
-.bar i{position:absolute;top:0;bottom:0;background:var(--terra)}
-footer{padding-block:28px;color:var(--mute);font-size:14px;text-align:center}
+.bar i{position:absolute;top:0;bottom:0;background:var(--red)}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.seq li{grid-template-columns:minmax(0,1fr) auto}.seq li p{grid-column:1/-1}}
-@media(max-width:600px){h1{letter-spacing:.2em;text-indent:.2em}.stage{height:clamp(340px,64svh,540px)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-  <h1>OLIVE COURT VILLA</h1>
-  <p class="sub">Concept design set for a two-bedroom Mediterranean villa of 1,496 sq ft, with a furnished 3D model and construction drawings drawn from the same plan.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav band"><div class="wrap">
+  <a class="logo" href="index.html#top" aria-label="Ashlar Architects, home"><svg class="lockup" viewBox="0 0 287.08 56" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M15.53 14.6 26.8 14.6 26.8 17.6 23.35 26.8 10.95 26.8ZM40.48 14.6 29.2 14.6 29.2 17.6 32.65 26.8 45.05 26.8ZM10.05 29.2 22 29.2 22 41.4 5.48 41.4ZM24.4 29.2 45.95 29.2 50.52 41.4 24.4 41.4ZM4.58 43.8 16.98 43.8 12.4 56 0 56ZM51.42 43.8 39.02 43.8 43.6 56 56 56Z"/><path fill="var(--red)" d="M21 0 35 0 39.58 12.2 16.43 12.2Z"/><g transform="translate(73 0) scale(1.6)"><path transform="translate(0)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(25.4)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.7 5.6C15.4 3.1 12.9 1.9 9.5 1.9 5.4 1.9 2.9 3.3 2.9 5.8 2.9 8.6 5.8 9.2 9.6 9.9 13.6 10.6 16.2 11.5 16.2 14.2 16.2 16.8 13.6 18.1 9.6 18.1 5.6 18.1 2.8 16.6 1.5 14.1"/><path transform="translate(49)" fill-rule="evenodd" d="M0 0h4.2v8h10.6V0H19v20h-4.2v-8.2H4.2V20H0Z"/><path transform="translate(73)" fill-rule="evenodd" d="M0 0h4.2v16.3H15V20H0Z"/><path transform="translate(89.8)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(115.2)" fill-rule="evenodd" d="M0 0h11.6a6.4 6.4 0 0 1 2.3 12.3L18.6 20h-4.9l-4.2-7.2H4.2V20H0ZM4.2 3.7v5.5h7a2.75 2.75 0 0 0 0-5.5Z"/></g><g transform="translate(73 44.8) scale(0.56)"><path transform="translate(0)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(44.28)" fill-rule="evenodd" d="M0 0h11.6a6.4 6.4 0 0 1 2.3 12.3L18.6 20h-4.9l-4.2-7.2H4.2V20H0ZM4.2 3.7v5.5h7a2.75 2.75 0 0 0 0-5.5Z"/><path transform="translate(86.75)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.6 5.1A8.1 8.1 0 1 0 16.6 14.9"/><path transform="translate(129.03)" fill-rule="evenodd" d="M0 0h4.2v8h10.6V0H19v20h-4.2v-8.2H4.2V20H0Z"/><path transform="translate(171.9)" fill-rule="evenodd" d="M0 0h4.2v20H0Z"/><path transform="translate(199.98)" fill-rule="evenodd" d="M0 0h17.4v3.7h-6.6V20H6.6V3.7H0Z"/><path transform="translate(241.26)" fill-rule="evenodd" d="M0 0h15v3.6H4.2v4.5h9.6v3.6H4.2v4.7H15V20H0Z"/><path transform="translate(280.13)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.6 5.1A8.1 8.1 0 1 0 16.6 14.9"/><path transform="translate(322.41)" fill-rule="evenodd" d="M0 0h17.4v3.7h-6.6V20H6.6V3.7H0Z"/><path transform="translate(363.69)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.7 5.6C15.4 3.1 12.9 1.9 9.5 1.9 5.4 1.9 2.9 3.3 2.9 5.8 2.9 8.6 5.8 9.2 9.6 9.9 13.6 10.6 16.2 11.5 16.2 14.2 16.2 16.8 13.6 18.1 9.6 18.1 5.6 18.1 2.8 16.6 1.5 14.1"/></g></svg></a>
+  <ul><li><a href="index.html#work" aria-current="true">Work</a></li><li><a href="index.html#studio">Studio</a></li><li><a href="index.html#process">Process</a></li></ul>
+  <a class="btn" href="index.html#contact">Start a project</a>
 </div></header>
 
-<main>
+<div class="band proj-top"><div class="wrap">
+  <div class="crumb" style="margin-bottom:32px"><a href="index.html#project/olive-court-villa">&larr; Olive Court Villa</a></div>
+  <div class="proj-head"><div><h1>Olive Court Villa drawing set</h1></div><p>Construction drawings, schedules and specifications for a two-bedroom Mediterranean villa of 1,496 sq ft (139 m²), drawn from the same plan as the furnished model.</p></div>
+</div></div>
+
+
+<main id="main">
 <section aria-label="3D model">
   <div class="stage" id="stage" aria-label="Furnished 3D model of the villa. Drag sideways to turn it.">
     <p class="load" id="load">Loading the 3D model</p>
@@ -108,7 +95,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px;text-align:center}
   </div></div>
 </section>
 
-<nav class="sheets" aria-label="Sheets"><div class="wrap">
+<nav class="index" aria-label="Sheets"><div class="wrap">
   <a href="#a101">A-101 Ground floor plan</a><a href="#a102">A-102 Tower plan</a><a href="#a301">A-301 Wall section</a><a href="#sched">A-601 Schedules</a><a href="#spec">S-001 Specifications</a><a href="#seq">G-002 Build sequence</a>
 </div></nav>
 
@@ -176,10 +163,13 @@ footer{padding-block:28px;color:var(--mute);font-size:14px;text-align:center}
   </div>
 </div></section>
 </main>
-<footer>Olive Court Villa concept set · Plan and model generated from one dataset · Not for construction</footer>
+<div class="courses" data-seed="42" aria-hidden="true"></div>
+<footer class="band"><div class="wrap"><svg class="lockup" viewBox="0 0 287.08 56" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M15.53 14.6 26.8 14.6 26.8 17.6 23.35 26.8 10.95 26.8ZM40.48 14.6 29.2 14.6 29.2 17.6 32.65 26.8 45.05 26.8ZM10.05 29.2 22 29.2 22 41.4 5.48 41.4ZM24.4 29.2 45.95 29.2 50.52 41.4 24.4 41.4ZM4.58 43.8 16.98 43.8 12.4 56 0 56ZM51.42 43.8 39.02 43.8 43.6 56 56 56Z"/><path fill="var(--red)" d="M21 0 35 0 39.58 12.2 16.43 12.2Z"/><g transform="translate(73 0) scale(1.6)"><path transform="translate(0)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(25.4)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.7 5.6C15.4 3.1 12.9 1.9 9.5 1.9 5.4 1.9 2.9 3.3 2.9 5.8 2.9 8.6 5.8 9.2 9.6 9.9 13.6 10.6 16.2 11.5 16.2 14.2 16.2 16.8 13.6 18.1 9.6 18.1 5.6 18.1 2.8 16.6 1.5 14.1"/><path transform="translate(49)" fill-rule="evenodd" d="M0 0h4.2v8h10.6V0H19v20h-4.2v-8.2H4.2V20H0Z"/><path transform="translate(73)" fill-rule="evenodd" d="M0 0h4.2v16.3H15V20H0Z"/><path transform="translate(89.8)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(115.2)" fill-rule="evenodd" d="M0 0h11.6a6.4 6.4 0 0 1 2.3 12.3L18.6 20h-4.9l-4.2-7.2H4.2V20H0ZM4.2 3.7v5.5h7a2.75 2.75 0 0 0 0-5.5Z"/></g><g transform="translate(73 44.8) scale(0.56)"><path transform="translate(0)" fill-rule="evenodd" d="M0 20 7.4 0h7.2L22 20h-4.5l-1.63-4.4H6.13L4.5 20ZM7.5 11.9h7L11.58 4h-1.16Z"/><path transform="translate(44.28)" fill-rule="evenodd" d="M0 0h11.6a6.4 6.4 0 0 1 2.3 12.3L18.6 20h-4.9l-4.2-7.2H4.2V20H0ZM4.2 3.7v5.5h7a2.75 2.75 0 0 0 0-5.5Z"/><path transform="translate(86.75)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.6 5.1A8.1 8.1 0 1 0 16.6 14.9"/><path transform="translate(129.03)" fill-rule="evenodd" d="M0 0h4.2v8h10.6V0H19v20h-4.2v-8.2H4.2V20H0Z"/><path transform="translate(171.9)" fill-rule="evenodd" d="M0 0h4.2v20H0Z"/><path transform="translate(199.98)" fill-rule="evenodd" d="M0 0h17.4v3.7h-6.6V20H6.6V3.7H0Z"/><path transform="translate(241.26)" fill-rule="evenodd" d="M0 0h15v3.6H4.2v4.5h9.6v3.6H4.2v4.7H15V20H0Z"/><path transform="translate(280.13)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.6 5.1A8.1 8.1 0 1 0 16.6 14.9"/><path transform="translate(322.41)" fill-rule="evenodd" d="M0 0h17.4v3.7h-6.6V20H6.6V3.7H0Z"/><path transform="translate(363.69)" fill="none" stroke="currentColor" stroke-width="3.8" d="M16.7 5.6C15.4 3.1 12.9 1.9 9.5 1.9 5.4 1.9 2.9 3.3 2.9 5.8 2.9 8.6 5.8 9.2 9.6 9.9 13.6 10.6 16.2 11.5 16.2 14.2 16.2 16.8 13.6 18.1 9.6 18.1 5.6 18.1 2.8 16.6 1.5 14.1"/></g></svg><p>Concept design, not for construction. Sample site: Ashlar, its projects, people and figures are placeholders.</p><p>© 2026 Ashlar Architects Ltd · RIBA Chartered Practice</p></div></footer>
+
 
 <script src="js/three.min.js"></script>
 <script src="js/Sky.js"></script>
+<script src="js/courses.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id),root=document.documentElement;
